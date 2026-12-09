@@ -4,7 +4,7 @@ Theo is a configured AI agent workflow I designed to run my job search: finding 
 
 This is not a custom-coded platform. Theo is built **on** Claude (Projects, Skills, connectors, and browser tools). What I built is the system design on top: the instructions, eight workflow skills, the source-of-truth structure, the guardrails, and the review process. This repo shows the design: what each part does and why. Two skills are published in full as samples (linked in the table below). The other skills and the full instructions stay private, and I'm happy to walk through them in conversation.
 
-Theo is one of a few personal AI assistants I run, alongside a personal tutor (Curie) and a personal stylist (Serena).
+Theo is one of a few personal AI assistants I run, alongside [Curie](https://github.com/kevinterrier43-byte/curie-ai-tutor), a personal tutor, and [Serena](https://github.com/kevinterrier43-byte/serena-ai-stylist), a personal stylist.
 
 ## What Theo does
 
