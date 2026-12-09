@@ -2,7 +2,7 @@
 
 Theo is a configured AI agent workflow I designed to run my job search: finding and screening roles, tailoring resumes, prefilling applications, and drafting networking messages in my own voice. It is grounded in a small set of source documents, works through real tools (email, Drive, Sheets, a browser), and stops before every irreversible action so I make the final click.
 
-This is not a custom-coded platform. Theo is built **on** Claude (Projects, Skills, connectors, and browser tools). What I built is the system design on top: the instructions, eight workflow skills, the source-of-truth structure, the guardrails, and the review process. This repo shows the design: what each part does and why. The full instructions and skill files stay private, and I'm happy to walk through them in conversation.
+This is not a custom-coded platform. Theo is built **on** Claude (Projects, Skills, connectors, and browser tools). What I built is the system design on top: the instructions, eight workflow skills, the source-of-truth structure, the guardrails, and the review process. This repo shows the design: what each part does and why. Two skills are published in full as samples (linked in the table below). The other skills and the full instructions stay private, and I'm happy to walk through them in conversation.
 
 Theo is one of a few personal AI assistants I run, alongside a personal tutor (Curie) and a personal stylist (Serena).
 
@@ -11,12 +11,12 @@ Theo is one of a few personal AI assistants I run, alongside a personal tutor (C
 | Skill | What it does | Stops before |
 |---|---|---|
 | `job-search-outreach` | Finds roles on official career sites, screens them against hard constraints, picks the best fit per company, ranks contacts, drafts outreach | Send / Connect |
-| `resume-builder` | Builds role-family resume variants from one master, or tailors one to a posting (.docx + .pdf, one page) | n/a (drafts only) |
+| [`resume-builder`](skills/resume-builder/SKILL.md) | Builds role-family resume variants from one master, or tailors one to a posting (.docx + .pdf, one page) | n/a (drafts only) |
 | `application-prefill` | Fills ATS forms from an application profile in a new browser tab, then logs submitted applications to a tracker | Submit |
 | `followup-check` | Triages recent email and LinkedIn threads into replies, referral apps, and tasks; drafts replies | Send |
 | `linkedin-engagement` | Turns recent LinkedIn activity (invites, reactions, viewers) into ranked networking actions | Send |
 | `friend-intro-finder` | Reviews a friend's visible connections, matches them to live roles, drafts an intro request | Send |
-| `critical-review` | Stress-tests an output from 2-3 perspectives (hiring manager, recruiter, fact-checker) | n/a |
+| [`critical-review`](skills/critical-review/SKILL.md) | Stress-tests an output from 2-3 perspectives (hiring manager, recruiter, fact-checker) | n/a |
 | `portfolio-writeup` | Writes accurate descriptions of my AI projects (including this README) | n/a |
 
 ## Architecture
@@ -91,6 +91,8 @@ I started Theo in October 2026 and have since built it twice.
 
 ```
 README.md                    overview, architecture, design decisions (this page)
+skills/critical-review/      sample skill: multi-perspective review of an output
+skills/resume-builder/       sample skill: role-family variants and per-posting tailoring
 examples/v1-sample-run.md    an end-to-end run from v1 (fictional company and people)
 docs/v1-lessons-learned.md   what v1 taught me before the rebuild
 ```
