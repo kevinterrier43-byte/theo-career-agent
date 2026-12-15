@@ -1,10 +1,18 @@
 # Theo: an AI career-assistant agent
 
+**An AI career agent that covers the full job-search loop, from deciding what to target to staging applications and outreach and tracking the results, with my approval before anything goes out.**
+
 Theo is a configured AI agent workflow I designed to help with my career, starting with my job search: finding and screening roles, building and tailoring resumes, prefilling applications, finding the right people to contact, and drafting messages in my own voice. It is grounded in a small set of source documents, works through real tools (email, calendar, Drive, Sheets, a browser), and stages every outgoing action for my review. Nothing is sent or submitted until I approve that specific item.
 
 This is not a custom-coded platform. Theo is built **on** Claude (Projects, Skills, connectors, and browser tools). What I built is the system design on top: the instructions, six chained workflow skills, the source-of-truth structure, the guardrails, and the review process. This repo shows the design: what each part does and why. Two skills are published in full as samples (linked in the table below), with one constraint-screening step reworded to keep personal details out. The other skills and the full instructions stay private, and I'm happy to walk through them in conversation.
 
 Theo is one of a few personal AI assistants I run, alongside [Curie](https://github.com/kevinterrier43-byte/curie-ai-tutor), a personal tutor, and [Serena](https://github.com/kevinterrier43-byte/serena-ai-stylist), a personal stylist.
+
+I usually work with Theo in text, and I can also talk to it by voice through the Claude app's voice mode. Voice is a platform feature, not something I built.
+
+### Why "Theo"
+
+I wanted the name to feel like a career coach, even though Theo is really an assistant. I landed on it after a lot of ideation; Margot and Nora were also on the list, but Theo stood out. It feels like a close friend who's there to help, which is the relationship I wanted with the tool.
 
 ## What Theo does
 
