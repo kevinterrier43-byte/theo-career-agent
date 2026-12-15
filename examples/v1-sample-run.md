@@ -1,4 +1,4 @@
-> **Note:** this sample is from v1 (the Perplexity version), when this workflow was a single "company-job-hunt-outreach" skill. The company, people, and postings are fictional. The structure matches a real run. In v2 the same flow is split across `job-search-outreach`, `resume-builder`, and `application-prefill`.
+> **Note:** this sample is from v1 (the Perplexity version), when this workflow was a single "company-job-hunt-outreach" skill. The company, people, and postings are fictional. The structure matches a real run. In v2 the same flow is split across `job-search`, `resume-tailoring`, `application-prefill`, and `outreach` (see [v2-sample-run.md](v2-sample-run.md)).
 
 # Sample Run (fictional)
 
