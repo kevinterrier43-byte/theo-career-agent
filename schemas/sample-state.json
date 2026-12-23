@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "role_id": "EX-42",
+  "company": "Example Logistics",
+  "application_state": "prefilled",
+  "submission_confirmed": false,
+  "outreach": [
+    {
+      "contact_id": "P-01",
+      "state": "drafted",
+      "sent_confirmed": false
+    }
+  ],
+  "source_version": "fixture-v1",
+  "unresolved": [
+    "salary",
+    "attestation"
+  ]
+}
