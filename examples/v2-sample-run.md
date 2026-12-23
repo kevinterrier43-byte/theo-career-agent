@@ -56,9 +56,9 @@ Prior contact checked in the tracker's Outreach tab, Gmail, and LinkedIn message
 **Referral ask → Dana Example** (attach the tailored PDF)
 
 ```
-Hi Dana, it's been a while since we worked together. I applied to the Analytics Engineer, Supply Chain role at Northwind (NW-1042): [link]
+Hi Dana, it's been a while since we worked together. I'm preparing an application for the Analytics Engineer, Supply Chain role at Northwind (NW-1042): [link]
 
-The role is mostly dbt modeling, testing, and data-quality work, which is what I spent the last few years doing. Would you be open to referring me? I've attached my resume and added a short blurb below for the referral form.
+The role is mostly dbt modeling, testing, and data-quality work, which is what I spent the last few years doing. Would you be open to referring me? I can share my resume, and I've added a short blurb below for the referral form.
 
 Thank you,
 Kevin
@@ -69,7 +69,7 @@ Referral blurb: Kevin is an analytics engineer and product analyst who built dbt
 **Connection note → Lee Placeholder** (262 / 300 characters)
 
 ```
-Hi Lee, I applied to the Analytics Engineer, Supply Chain role on your team. I've spent the last few years building dbt models, tests, and data-quality checks behind client-facing reporting, and I'd like to connect and learn more about the team's work.
+Hi Lee, I'm preparing an application for the Analytics Engineer, Supply Chain role (NW-1042). I've spent the last few years building dbt models, tests, and data-quality checks for client-facing reporting. I'd like to connect and learn more about the team's work.
 ```
 
 **Nothing has been sent.** On "Go ahead" for a specific draft, Theo sends only that draft.
