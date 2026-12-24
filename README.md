@@ -30,11 +30,22 @@ A generic chatbot can suggest jobs or draft a resume. It doesn't reliably know w
 
 [Public workflow specifications](docs/workflows.md) · [Resume builder sample](skills/role-resume-builder/SKILL.md) · [Application prefill sample](skills/application-prefill/SKILL.md)
 
+## Data architecture and governance
+
+Theo separates its data into two distinct Google Drive folders, with different responsibilities and permitted operations.
+
+| Data layer | Access policy | Purpose |
+|---|---|---|
+| **Reference Data** | Read-only | Authoritative resume facts, preferences and writing guidance that ground agent decisions |
+| **Operational Data** | Read/write within task scope | Derived resumes, application status and outreach history that evolve as workflows run |
+
+This separation of concerns protects the source of truth from unintended changes while allowing Theo to maintain persistent operational state. It establishes clear data ownership and write boundaries: generated artifacts and recorded outcomes never replace authoritative reference data.
+
+These are instruction-level access and approval policies, not independently enforced permission systems. See [architecture and state boundaries](docs/architecture.md) for more detail.
+
 ## Architecture concepts
 
 Three focused views of Theo's AI workflow design. These diagrams describe conceptual architecture; detailed selection logic, evaluation criteria and private configuration are intentionally omitted.
-
-Reference facts and preferences are read-only; the tracker records operational state. Approval gates are instruction-level policies, not independently enforced permission systems.
 
 ### Architecture concept 01: Evidence-grounded opportunity discovery
 
