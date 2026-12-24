@@ -32,7 +32,7 @@ A generic chatbot can suggest jobs or draft a resume. It doesn't reliably know w
 
 ## Data architecture and governance
 
-Theo separates its data into two distinct Google Drive folders, with different responsibilities and permitted operations.
+I've separated Theo's data into two distinct Google Drive folders, with different responsibilities and permitted operations.
 
 | Data layer | Access policy | Purpose |
 |---|---|---|
