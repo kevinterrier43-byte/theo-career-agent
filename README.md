@@ -36,7 +36,7 @@ I've separated Theo's data into two distinct Google Drive folders, with differen
 
 | Data layer | Access policy | Purpose |
 |---|---|---|
-| **Reference Data** | Read-only | Authoritative resume facts, preferences and writing guidance that ground agent decisions |
+| **Reference Data** | Read-only | Authoritative resume facts, preferences, writing guidance, and other relevant data that ground agent decisions |
 | **Operational Data** | Read/write within task scope | Derived resumes, application status and outreach history that evolve as workflows run |
 
 This separation of concerns protects the source of truth from unintended changes while allowing Theo to maintain persistent operational state. It establishes clear data ownership and write boundaries: generated artifacts and recorded outcomes never replace authoritative reference data.
