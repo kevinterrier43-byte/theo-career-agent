@@ -41,9 +41,9 @@ The agent compares openings across analytics, product and data engineering. Thre
 
 ## 4. application-prefill
 
-| Company / Role | Req ID | Resume used | Tab status | Left for review |
+| Company / Role | Req ID | Resume used | Tab status | Left for user |
 |---|---|---|---|---|
-| Example Logistics / Analytics Engineer, Supply Chain | EX-42 | Job-specific resume | Prefilled, stopped before Submit | Uncertain salary question; attestation |
+| Example Logistics / Analytics Engineer, Supply Chain | EX-42 | Job-specific resume | Prefilled, stopped before Submit | Open-ended questions; uncertain salary question; attestation |
 
 **No application has been submitted.** The fictional form is staged for human review, with unanswered items explicitly flagged.
 
