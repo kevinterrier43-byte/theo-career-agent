@@ -15,7 +15,7 @@ A generic chatbot can suggest jobs or draft a resume. It doesn't reliably know w
 
 ## See it in action
 
-[Illustrative end-to-end workflow](examples/portfolio-workflow.md) — from candidate roles through a staged application, outreach and tracker updates, using fictional data.
+[Current sample run (v3)](examples/v3-sample-run.md) — from role discovery through two-stage resume tailoring, application preparation, outreach and tracker updates, using fictional data.
 
 ## Current capabilities
 
