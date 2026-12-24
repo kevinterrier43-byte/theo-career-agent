@@ -61,6 +61,8 @@ Theo combines verified postings, candidate requirements and prior application hi
 | Context grounding | Role fit assessed against supported candidate experience |
 | Decision support | Curated shortlist with gaps and uncertainties surfaced for user selection |
 
+**Example:** [Job discovery and qualification in the v3 sample run](examples/v3-sample-run.md#1-job-search).
+
 <a name="two-stage-resume-architecture"></a>
 
 ### Architecture concept 02: Two-stage resume architecture
@@ -86,6 +88,8 @@ Theo separates reusable role-level resume generation from tailoring for individu
 | Reusability | Intermediate resume artifacts reused across applications |
 | Data governance | Master resume as the authoritative source |
 | Grounded generation | Adaptation of verified experience without inventing qualifications |
+
+**Example:** [Role resume generation](examples/v3-sample-run.md#2-role-resume-builder) and [job-specific resume tailoring](examples/v3-sample-run.md#3-resume-tailoring) in the v3 sample run.
 
 ### Architecture concept 03: Relationship-aware networking
 
@@ -113,6 +117,8 @@ Theo separates new outreach from replies and follow-ups, using relevant relation
 | State awareness | Prior contact history informs future interactions and reduces duplicate outreach |
 | Human-in-the-loop control | Specific user approval required before external communication |
 | State management | Drafted, staged and confirmed actions recorded distinctly |
+
+**Example:** [Outreach and contact selection](examples/v3-sample-run.md#5-outreach-same-role) and [tracker changes](examples/v3-sample-run.md#6-tracker-changes) in the v3 sample run.
 
 ## Engineering decisions
 
