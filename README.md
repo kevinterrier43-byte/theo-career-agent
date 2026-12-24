@@ -95,9 +95,10 @@ Theo separates reusable role-level resume generation from tailoring for individu
 
 ```mermaid
 flowchart TD
- N[New opportunity] --> O[Verify contacts and draft outreach]
+ N[New opportunity] --> C[Verify and evaluate contacts]
+ C -->|Warmth and relevance| O[Draft outreach]
  E[Existing conversation] --> F[Triage and draft follow-up]
- T[(Relationship and outreach history)] --> O
+ T[(Relationship and outreach history)] --> C
  T --> F
  O --> H{Specific human approval}
  F --> H
@@ -109,11 +110,19 @@ flowchart TD
 
 Theo separates new outreach from replies and follow-ups, using relevant relationship context to support personalized drafts.
 
+**Two-dimensional contact evaluation.** I designed a Networking Criteria framework that evaluates potential outreach contacts along two distinct dimensions:
+
+- **Warmth:** the strength of the relationship and likelihood that someone is willing to help.
+- **Relevance:** how closely the contact relates to the specific opportunity and how they could help.
+
+This is a multi-criteria decision framework: separating relationship strength from role relevance makes contact prioritization structured, contextual and explainable. The detailed ranking rules and decision logic remain private.
+
 | Engineering principle | Application in Theo |
 |---|---|
 | Separation of concerns | Distinct workflows for outbound outreach and existing conversations |
 | Context engineering | Role and relationship context inform personalized drafts |
 | Evidence-based verification | Contact relevance and relationship claims checked against available evidence |
+| Multi-criteria decision-making | Contacts evaluated along warmth and relevance as separate dimensions |
 | State awareness | Prior contact history informs future interactions and reduces duplicate outreach |
 | Human-in-the-loop control | Specific user approval required before external communication |
 | State management | Drafted, staged and confirmed actions recorded distinctly |
