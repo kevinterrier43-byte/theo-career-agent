@@ -158,6 +158,12 @@ Theo began on Perplexity in October 2026 and was rebuilt on Claude in December. 
 
 [Evaluation scenarios](evaluations/test-cases.csv) define expected behavior for duplicates, fabricated skills, missing sources and approval status. They have not yet been run as a formal suite. Critical review, interview prep and other additional skills are work in progress. The browser and connector capabilities depend on the host; no automated application submission is claimed.
 
+### From personal assistant to product
+
+I actively dogfood Theo in my own job search, testing and refining its workflows under real-world conditions.
+
+A potential next step is to generalize the system into a configurable career assistant, with an onboarding flow where users provide their own resume, job preferences, networking criteria and other reference data. The underlying workflows would remain reusable while each user's context and operational data remain distinct.
+
 ## Personal AI Assistants
 
 **Theo** (this project) · [Curie](https://github.com/kevinterrier43-byte/curie-ai-tutor) · [Serena](https://github.com/kevinterrier43-byte/serena-ai-stylist)
