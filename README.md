@@ -52,6 +52,36 @@ flowchart TD
 
 The tracker is editable; facts and preferences are treated as read-only. The approval gate is an instruction-level policy, not an independently enforced permission system.
 
+### Two-stage resume architecture
+
+Theo separates resume generation by target role from tailoring for an individual job opportunity. Rather than starting from scratch for every application, it uses a reusable library of role-specific resumes grounded in a master resume.
+
+```mermaid
+flowchart TD
+    M[(Master resume — source of truth)]
+    P[Target roles]
+    subgraph S1["Stage 1 — Role-level generation"]
+        B[Role resume builder]
+        R[(Reusable role-specific resumes)]
+        B --> R
+    end
+    M --> B
+    P --> B
+    subgraph S2["Stage 2 — Job-level tailoring"]
+        T[Resume tailoring]
+        O[Job-specific resume]
+        T --> O
+    end
+    R -->|Closest role resume| T
+    J[Job description] --> T
+    M -->|Authoritative experience| T
+```
+
+- **Role-level generation:** prepares reusable one-page resumes for target roles, such as Data Analyst, Analytics Engineer or Product Manager.
+- **Job-level tailoring:** adapts the closest role-specific resume to a particular posting while preserving factual consistency with the master resume.
+
+This separation demonstrates modular workflow design, context engineering, reuse of intermediate artifacts and source-of-truth governance. The diagram is a conceptual overview; the detailed tailoring logic and private configuration are intentionally omitted.
+
 ## Engineering decisions
 
 - **Separation of concerns:** each skill has distinct inputs, output and boundaries.
