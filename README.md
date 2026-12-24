@@ -30,31 +30,11 @@ A generic chatbot can suggest jobs or draft a resume. It doesn't reliably know w
 
 [Public workflow specifications](docs/workflows.md) · [Resume builder sample](skills/role-resume-builder/SKILL.md) · [Application prefill sample](skills/application-prefill/SKILL.md)
 
-## How it works
-
-```mermaid
-flowchart TD
- U[User request] --> I[Project instructions and skill routing]
- R[(Read-only reference data)] --> I
- I --> J[Find and screen roles]
- J --> A{User selects role}
- A -->|Selected| B[Build or tailor resume]
- B --> P[Stage application]
- A -->|Selected| O[Find contacts and draft outreach]
- P --> H{Specific human approval}
- O --> H
- H -->|Confirmed| X[Approved action]
- H -->|Not confirmed| W[Remain staged]
- X --> T[(Application and outreach tracker)]
- W --> T
- T --> J
-```
-
-The tracker is editable; facts and preferences are treated as read-only. The approval gate is an instruction-level policy, not an independently enforced permission system.
-
 ## Architecture concepts
 
 Three focused views of Theo's AI workflow design. These diagrams describe conceptual architecture; detailed selection logic, evaluation criteria and private configuration are intentionally omitted.
+
+Reference facts and preferences are read-only; the tracker records operational state. Approval gates are instruction-level policies, not independently enforced permission systems.
 
 ### Architecture concept 01: Evidence-grounded opportunity discovery
 
@@ -70,7 +50,16 @@ flowchart TD
  L --> U{User selects role}
 ```
 
-Theo combines verified postings, candidate requirements and prior application history to support a deliberate choice of opportunities. This demonstrates source provenance, state awareness and constraint-based evaluation.
+Theo combines verified postings, candidate requirements and prior application history to support a deliberate choice of opportunities.
+
+| Engineering principle | Application in Theo |
+|---|---|
+| Multi-source retrieval | Discovery across multiple sources, with official postings verified before recommendation |
+| Data provenance | Traceable role information from authoritative employer postings |
+| State awareness | Application history checked to avoid duplicate work |
+| Constraint-based evaluation | Eligibility and role requirements assessed against candidate preferences |
+| Context grounding | Role fit assessed against supported candidate experience |
+| Decision support | Curated shortlist with gaps and uncertainties surfaced for user selection |
 
 <a name="two-stage-resume-architecture"></a>
 
@@ -114,7 +103,16 @@ flowchart TD
  W --> T
 ```
 
-Theo separates new outreach from replies and follow-ups, using relevant relationship context to support personalized drafts. Every external send requires specific human approval, and the tracker distinguishes drafts from completed actions.
+Theo separates new outreach from replies and follow-ups, using relevant relationship context to support personalized drafts.
+
+| Engineering principle | Application in Theo |
+|---|---|
+| Separation of concerns | Distinct workflows for outbound outreach and existing conversations |
+| Context engineering | Role and relationship context inform personalized drafts |
+| Evidence-based verification | Contact relevance and relationship claims checked against available evidence |
+| State awareness | Prior contact history informs future interactions and reduces duplicate outreach |
+| Human-in-the-loop control | Specific user approval required before external communication |
+| State management | Drafted, staged and confirmed actions recorded distinctly |
 
 ## Engineering decisions
 
