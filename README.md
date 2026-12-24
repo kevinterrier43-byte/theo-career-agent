@@ -52,35 +52,38 @@ flowchart TD
 
 The tracker is editable; facts and preferences are treated as read-only. The approval gate is an instruction-level policy, not an independently enforced permission system.
 
-### Two-stage resume architecture
+## Architecture concepts
 
-Theo separates resume generation by target role from tailoring for an individual job opportunity. Rather than starting from scratch for every application, it uses a reusable library of role-specific resumes grounded in a master resume.
+Three focused views of Theo's AI workflow design. These diagrams describe conceptual architecture; detailed selection logic, evaluation criteria and private configuration are intentionally omitted.
 
-```mermaid
-flowchart TD
-    M[(Master resume — source of truth)]
-    P[Target roles]
-    subgraph S1["Stage 1 — Role-level generation"]
-        B[Role resume builder]
-        R[(Reusable role-specific resumes)]
-        B --> R
-    end
-    M --> B
-    P --> B
-    subgraph S2["Stage 2 — Job-level tailoring"]
-        T[Resume tailoring]
-        O[Job-specific resume]
-        T --> O
-    end
-    R -->|Closest role resume| T
-    J[Job description] --> T
-    M -->|Authoritative experience| T
-```
+### Architecture concept 01: Evidence-grounded opportunity discovery
 
-- **Role-level generation:** prepares reusable one-page resumes for target roles, such as Data Analyst, Analytics Engineer or Product Manager.
-- **Job-level tailoring:** adapts the closest role-specific resume to a particular posting while preserving factual consistency with the master resume.
+![Official postings, candidate context and application history feed a qualification workflow that produces a curated shortlist.](docs/diagrams/theo-opportunity-discovery.png)
 
-This separation demonstrates modular workflow design, context engineering, reuse of intermediate artifacts and source-of-truth governance. The diagram is a conceptual overview; the detailed tailoring logic and private configuration are intentionally omitted.
+Theo combines verified postings, candidate requirements and prior application history to support a deliberate choice of opportunities. This demonstrates source provenance, state awareness and constraint-based evaluation.
+
+<a name="two-stage-resume-architecture"></a>
+
+### Architecture concept 02: Two-stage resume architecture
+
+![An authoritative master resume and target roles inform a reusable role-resume builder; the resulting role resume and job description feed job-specific tailoring, still grounded in the master resume.](docs/diagrams/theo-two-stage-resume.png)
+
+Theo separates reusable role-level resume generation from tailoring for individual opportunities. Each stage remains grounded in the authoritative master resume.
+
+| Engineering principle | Application in Theo |
+|---|---|
+| Separation of concerns | Distinct role-generation and job-tailoring skills |
+| Modularity | Independently callable workflows |
+| Context engineering | Role-specific context refined for individual opportunities |
+| Reusability | Intermediate resume artifacts reused across applications |
+| Data governance | Master resume as the authoritative source |
+| Grounded generation | Adaptation of verified experience without inventing qualifications |
+
+### Architecture concept 03: Relationship-aware networking
+
+![New opportunities route to contextual outreach drafts; existing threads route to follow-up drafts. Both require human review before sending, and relationship history informs future work.](docs/diagrams/theo-relationship-aware-networking.png)
+
+Theo separates new outreach from replies and follow-ups, using relevant relationship context to support personalized drafts. Every external send requires specific human approval, and the tracker distinguishes drafts from completed actions.
 
 ## Engineering decisions
 
