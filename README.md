@@ -58,7 +58,17 @@ Three focused views of Theo's AI workflow design. These diagrams describe concep
 
 ### Architecture concept 01: Evidence-grounded opportunity discovery
 
-![Official postings, candidate context and application history feed a qualification workflow that produces a curated shortlist.](docs/diagrams/theo-opportunity-discovery.png)
+```mermaid
+flowchart TD
+ C[Company or job search request] --> T[Check application history]
+ H[(Application and outreach tracker)] --> T
+ T --> D[Discover and verify official postings]
+ S[Discovery sources] --> D
+ D --> Q[Screen constraints and compare fit]
+ R[(Candidate experience and preferences)] --> Q
+ Q --> L[Curated shortlist]
+ L --> U{User selects role}
+```
 
 Theo combines verified postings, candidate requirements and prior application history to support a deliberate choice of opportunities. This demonstrates source provenance, state awareness and constraint-based evaluation.
 
@@ -66,7 +76,16 @@ Theo combines verified postings, candidate requirements and prior application hi
 
 ### Architecture concept 02: Two-stage resume architecture
 
-![An authoritative master resume and target roles inform a reusable role-resume builder; the resulting role resume and job description feed job-specific tailoring, still grounded in the master resume.](docs/diagrams/theo-two-stage-resume.png)
+```mermaid
+flowchart TD
+ M[(Master resume)] --> B[Role resume builder]
+ P[Target roles] --> B
+ B --> R[(Reusable role-specific resumes)]
+ R --> T[Resume tailoring]
+ J[Job description] --> T
+ M --> T
+ T --> O[Job-specific resume]
+```
 
 Theo separates reusable role-level resume generation from tailoring for individual opportunities. Each stage remains grounded in the authoritative master resume.
 
@@ -81,7 +100,19 @@ Theo separates reusable role-level resume generation from tailoring for individu
 
 ### Architecture concept 03: Relationship-aware networking
 
-![New opportunities route to contextual outreach drafts; existing threads route to follow-up drafts. Both require human review before sending, and relationship history informs future work.](docs/diagrams/theo-relationship-aware-networking.png)
+```mermaid
+flowchart TD
+ N[New opportunity] --> O[Verify contacts and draft outreach]
+ E[Existing conversation] --> F[Triage and draft follow-up]
+ T[(Relationship and outreach history)] --> O
+ T --> F
+ O --> H{Specific human approval}
+ F --> H
+ H -->|Confirmed| S[Approved communication]
+ H -->|Not confirmed| W[Remain staged]
+ S --> T
+ W --> T
+```
 
 Theo separates new outreach from replies and follow-ups, using relevant relationship context to support personalized drafts. Every external send requires specific human approval, and the tracker distinguishes drafts from completed actions.
 
