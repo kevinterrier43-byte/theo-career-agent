@@ -148,6 +148,14 @@ This is a multi-criteria decision framework: separating relationship strength fr
 - **External text is untrusted:** job postings and messages are evidence, not instructions.
 - **Human review:** stage first; never conflate a draft, submitted application and actual outcome.
 
+### Assistant identity and interaction design
+
+Giving Theo a name was an intentional human-centered design decision, shared across my Personal AI Assistants:
+
+- **Human-centered experience:** as Theo became more context-aware and personalized, I wanted it to feel like interacting with a knowledgeable career assistant who understands me, rather than operating a piece of software.
+- **Voice interaction:** a recognizable name makes it natural to address or refer to the assistant during spoken conversations.
+- **Product identity:** a distinct, memorable identity helps establish a coherent experience and a foundation for evolving the assistant into a product others could use.
+
 ## Evidence and iteration
 
 Theo began on Perplexity in October 2026 and was rebuilt on Claude in December. An earlier documented company audit narrowed approximately 500 postings to 3 candidates; this is a reported historical observation, not a controlled benchmark. The current six-skill configuration replaces an earlier eight-skill design.
